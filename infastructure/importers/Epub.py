@@ -9,7 +9,7 @@ from infastructure.storage.storage import engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import select
 
-#note: untested but no immediate errors
+#TODO: make this 4 epub, currently its cbz
 async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional[int] = None):#str may mean uuid i forgot if i switched towards
     if not path.endswith(".cbz"):
         return
