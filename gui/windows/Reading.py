@@ -38,8 +38,8 @@ class Reader(QWidget):
 
             self.container.addWidget(self.pages)
 
-            self.previous.clicked.connect(self.turn_page(2))
-            self.next.clicked.connect(self.turn_page(2))
+            self.previous.clicked.connect(lambda: self.turn_page(2))
+            self.next.clicked.connect(lambda: self.turn_page(2))
             self.chapter.setText(f"page.{self.page_index+2}/{len(self.doc)}")# can calc with db but wanna see if the various calls affect proformance
         else: #maybe i should use another if statement
             self.scrool = QScrollArea()

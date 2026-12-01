@@ -1,13 +1,15 @@
 import sys
 from PyQt6.QtWidgets import QLabel, QWidget
+from gui.widgets.BookShelf import BookShelfObject
+
 
 
 
 class Home(QWidget):
     def __init__(self):
         super().__init__()
-        #TODO:
-        # * work on web widget,
-        # * MAIN ONE: make bookshelf widget so home is actually useable!
+        #not gonna style gonna get a bare bones app to test it out!
+        #so gotta hook up storage to app.py/config
 
-        #if im coding slow its because its 40F and my space heater Sucks
+        self.shelf = BookShelfObject()
+        self.shelf.show()

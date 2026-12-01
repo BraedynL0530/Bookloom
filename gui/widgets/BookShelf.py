@@ -29,7 +29,7 @@ class BookShelfObject(QWidget):
         self.add_new_book = QPushButton("+")# use icon in future
         self.add_new_book.clicked.connect(self.upload.show)
 
-        self.upload = Upload
+        self.upload = Upload()
         self.upload.hide()
 
         self.create_object()

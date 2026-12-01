@@ -17,6 +17,7 @@ but im unsure as of now whast going to construct %LocalAPPDATA%/Bookloom
 
 
 # TODO: 
+* make the main gui and test files!!!! because this code has not been ran once i alr know its ass
 * ~~finish cbz importer~~
 * ~~work on gui~~ (Wip) NOTE: gotta do layout!!!!!!!!
 * begin epub importer
