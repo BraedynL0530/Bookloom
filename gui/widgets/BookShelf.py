@@ -7,6 +7,7 @@ from core.classes.Bookshelf import Bookshelf
 from core.classes.Book import Book
 import random
 from gui.widgets.Upload import Upload
+from sqlalchemy.exc import ProgrammingError
 
 class BookShelfObject(QWidget):
     def __init__(self, parent = None):
@@ -27,14 +28,24 @@ class BookShelfObject(QWidget):
 
 
         self.add_new_book = QPushButton("+")# use icon in future
-        self.add_new_book.clicked.connect(self.upload.show)
+        self.add_new_book.clicked.connect(self.upload_wrapper)
 
-        self.upload = Upload()
-        self.upload.hide()
+        self.upload: Upload | None = None #testing this out
+        if self.upload is not None:
+            self.upload.hide()
 
         self.create_object()
         self.init_ui()
-        
+
+
+
+
+
+    def upload_wrapper(self):
+        self.upload.show()
+        self.upload.deleteLater()
+        return
+
 
         
 
@@ -42,7 +53,7 @@ class BookShelfObject(QWidget):
     def get_or_create(self,Bookshelf):
         with self.session as s:
             stmt = select(Bookshelf)
-            instance = s.scalar(stmt).one_or_none()
+            instance = s.scalar(stmt) #NOTE: may be errous unknon, used the have .one_or_none()
 
             if instance:
                 return instance
@@ -64,9 +75,14 @@ class BookShelfObject(QWidget):
         else:
 
             with self.session as s:
-                #never mind im good
-                stmt = select(shelf).where(Book.id.in_(shelf.books)) #was lowkey close just neeeded that last bit which i have no idea what was missing
-                books = s.scalars(stmt) 
+                try:
+                    stmt = select(shelf).where(Book.id.in_(shelf.books)) 
+                    books = s.scalars(stmt) 
+
+                except ProgrammingError as e:
+                        print("Caught a SQLAlchemy ProgrammingError!")
+                        print("SQL statement:", e.statement)
+                        print("Original DB error:", e.orig)
 
             for book in books:
                 self.books.append({
@@ -92,9 +108,8 @@ class BookShelfObject(QWidget):
             icon_list = [self.book_img, self.book_img2,self.book_img3]
             index = random.randint(0,2)
             btn = QPushButton(QIcon(icon_list[index]))
-            btn.clicked.connect(self.book_info(book["id"])) #gemni is the worse teacher ever i ask it stimple stuff and it yaps and gives me every answer but the one i need!!
+            btn.clicked.connect(lambda: self.book_info(book["id"])) 
 
-        #now i just need to figure out how to confgure the bookshelf to actually work!
         
 
 
