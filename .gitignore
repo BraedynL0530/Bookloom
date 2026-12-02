@@ -1,0 +1,10 @@
+test.db
+core/classes/__pycache__/Book.cpython-313.pyc
+core/classes/__pycache__/Bookshelf.cpython-313.pyc
+core/classes/__pycache__/Chapters.cpython-313.pyc
+core/events/__pycache__/Signal.cpython-313.pyc
+gui/widgets/__pycache__/BookShelf.cpython-313.pyc
+gui/widgets/__pycache__/Upload.cpython-313.pyc
+gui/windows/__pycache__/Home.cpython-313.pyc
+gui/windows/__pycache__/Reading.cpython-313.pyc
+infastructure/storage/__pycache__/storage.cpython-313.pyc
