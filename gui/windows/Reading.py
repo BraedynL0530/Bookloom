@@ -16,7 +16,7 @@ THEMES = {
 class Reader(QWidget):
     def __init__(self, parent = None): #OMFG I PUT EVERY FUNCTIONS IN INIT probally my fualt lol
         super().__init__(parent)
-
+        self.setWindowTitle("Reader TEST")
 
         self.container = QVBoxLayout()
 
@@ -78,19 +78,7 @@ class Reader(QWidget):
             self.previous.clicked.connect(self.next_chapter) #bleh
             self.next.clicked.connect(self.next_chapter)
 
-        
-
-
-        
-        
-        
-
-        
-
-
-
-#NOTE: fix ordering of init, im too tired to finish this ^O^
-
+            #NOTE: fix ordering of init, im too tired to finish this ^O^
         
     def get_doc_type(self, type:str):
         self.doc_type = type 

@@ -13,10 +13,20 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("main window TEST")
         self.resize(800, 600)
 
+        self.windows = {"Home":Home(), "Reading":Reader()}#it was casuing the doublewindow but now ive removed one but other still shows current window is what shows
+        #TODO:debug the duplicate windows, possibly just put the windows as a widget instead of serpeate window?
+
         
         self.container = QVBoxLayout()
+        self.navbar = QHBoxLayout()
 
-        self.windows = {"Home":Home(), "Reading":Reader()}# this isnt casuing the 2 other windows atleast
+        for name, screen in self.windows.items():
+            btn = QPushButton(name)
+            btn.clicked.connect(self.nav)
+            self.navbar.addWidget(btn)
+
+        self.container.addLayout(self.navbar)# layouts if u wanna add a layour somewhere widget if u want widget duhhh
+
         self.current_screen = "Home"# or just Home?
         self.load_screen(self.current_screen)
 
@@ -25,12 +35,8 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.main)
 
 
-    def load_screen(self,current_screen):
-        navbar = QHBoxLayout()
+    def load_screen(self,current_screen): #gotta clear buttons on refresh but how too, or i could do it like gemni showed.
         for name, screen in self.windows.items():
-            btn = QPushButton(name)
-            btn.clicked.connect(self.nav)
-            navbar.addWidget(btn)
             if name == current_screen:
                 screen.show()
             else:
@@ -52,6 +58,7 @@ if __name__ == "__main__": # I KNEW THAT DOOR HAD A LOCK ON IT AND EVERYBODY WAS
         app = QApplication(sys.argv)
         window = MainWindow()
         window.show()
+        window.load_screen(window.current_screen)
         sys.exit(app.exec())
     except ProgrammingError as e:
         print("Caught a SQLAlchemy ProgrammingError!")
