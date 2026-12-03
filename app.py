@@ -1,5 +1,5 @@
 import sys
-from PyQt6.QtWidgets import QApplication, QMainWindow, QHBoxLayout,QVBoxLayout
+from PyQt6.QtWidgets import QApplication, QMainWindow, QHBoxLayout,QVBoxLayout,QWidget,QPushButton
 from gui.windows.Home import Home
 from gui.windows.Reading import Reader
 #from gui.windows.Watching import Watching
@@ -10,28 +10,32 @@ from infastructure.storage.storage import init_db
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("My PyQt6 App")
+        self.setWindowTitle("main window TEST")
         self.resize(800, 600)
 
+        
         self.container = QVBoxLayout()
 
-        self.windows = {"Home":Home(), "Reading":Reader()}
+        self.windows = {"Home":Home(), "Reading":Reader()}# this isnt casuing the 2 other windows atleast
         self.current_screen = "Home"# or just Home?
         self.load_screen(self.current_screen)
+
+        self.main = QWidget()
+        self.main.setLayout(self.container)
+        self.setCentralWidget(self.main)
 
 
     def load_screen(self,current_screen):
         navbar = QHBoxLayout()
-        for i, screen in enumerate(self.windows):
-            btn = (self.windows[i])
+        for name, screen in self.windows.items():
+            btn = QPushButton(name)
             btn.clicked.connect(self.nav)
             navbar.addWidget(btn)
-            if self.windows[i] == current_screen:
+            if name == current_screen:
                 screen.show()
             else:
                 screen.hide()
 
-        self.container.addWidget(navbar)
 
     def nav(self):
         btn = self.sender()
@@ -53,3 +57,5 @@ if __name__ == "__main__": # I KNEW THAT DOOR HAD A LOCK ON IT AND EVERYBODY WAS
         print("Caught a SQLAlchemy ProgrammingError!")
         print("SQL statement:", e.statement)
         print("Original DB error:", e.orig)
+
+        #its working but there rare 2 mystery windows, im assuming theyre the other windows? 

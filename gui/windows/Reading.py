@@ -27,6 +27,7 @@ class Reader(QWidget):
         self.page_index = 0
         self.theme = "beige"
 
+        self.nav = QHBoxLayout()
 
         if self.doc_type == "epub":
             self.pages = QHBoxLayout()
@@ -35,7 +36,22 @@ class Reader(QWidget):
             self.pages.addWidget(self.left_page)
             self.pages.addWidget(self.right_page)
 
-            self.container.addWidget(self.pages)
+
+            self.corners = QHBoxLayout()
+            self.left_num = QLabel(alignment=Qt.AlignmentFlag.AlignLeft)
+            self.right_num = QLabel(alignment=Qt.AlignmentFlag.AlignRight)
+            self.corners.addWidget(self.left_num)#may need to fix
+            self.corners.addWidget(self.right_num)
+
+            self.previous = QPushButton("<-")# icons later
+            self.chapter = QLabel("")
+            self.previous = QPushButton("<-")
+            self.next = QPushButton("->")
+            self.nav.addWidget(self.previous)
+            self.nav.addWidget(self.chapter)
+            self.nav.addWidget(self.next)
+
+            
 
             self.previous.clicked.connect(lambda: self.turn_page(2))
             self.next.clicked.connect(lambda: self.turn_page(2))
@@ -51,30 +67,26 @@ class Reader(QWidget):
 
             self.scroll.setWidget(self.scroll_content)
             self.container.addWidget(self.scroll)
+
+            self.previous = QPushButton("<-")# icons later
+            self.chapter = QLabel("")
+            self.previous = QPushButton("<-")
+            self.next = QPushButton("->")
+            self.nav.addWidget(self.previous)
+            self.nav.addWidget(self.chapter)
+            self.nav.addWidget(self.next)
             self.previous.clicked.connect(self.next_chapter) #bleh
             self.next.clicked.connect(self.next_chapter)
 
         
 
 
-        self.corners = QHBoxLayout()
-        self.left_num = QLabel(alignment=Qt.AlignmentFlag.AlignLeft)
-        self.right_num = QLabel(alignment=Qt.AlignmentFlag.AlignRight)
-        self.corners.addWidget(self.left_num)#may need to fix
-        self.corners.addWidget(self.right_num)
-        self.container.addWidget(self.corners)
         
-        self.nav = QHBoxLayout()
+        
+        
 
-        self.previous = QPushButton("<-")# icons later
-        self.chapter = QLabel("")
-        self.previous = QPushButton("<-")
-        self.next = QPushButton("->")
-        self.nav.addWidget(self.previous)
-        self.nav.addWidget(self.chapter)
-        self.nav.addWidget(self.next)
+        
 
-        self.container.addWidget(self.nav)
 
 
 #NOTE: fix ordering of init, im too tired to finish this ^O^
@@ -156,4 +168,3 @@ class Reader(QWidget):
         pass
 
 
-    #you peep that efficency? 100+ cursors to fix that indent im that guy

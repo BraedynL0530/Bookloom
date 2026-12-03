@@ -21,6 +21,8 @@ class Upload(QWidget): #this is like a mini page
         self.Description.hide()
         self.import_button.hide()
         self.import_button.connect(self.import_new_cbz)
+        self.setWindowTitle("Test Upload")
+
 
     def open_file_dialog(self) -> str | None:
         dialog = QFileDialog(self)
