@@ -51,9 +51,11 @@ class Reader(QWidget):
             self.nav.addWidget(self.chapter)
             self.nav.addWidget(self.next)
 
+            self.container.addLayout(self.nav)
+
             
 
-            self.previous.clicked.connect(lambda: self.turn_page(2))
+            self.previous.clicked.connect(lambda: self.turn_page(-2))
             self.next.clicked.connect(lambda: self.turn_page(2))
             self.chapter.setText(f"page.{self.page_index+2}/{len(self.doc)}")# can calc with db but wanna see if the various calls affect proformance
         else: #maybe i should use another if statement
@@ -77,6 +79,8 @@ class Reader(QWidget):
             self.nav.addWidget(self.next)
             self.previous.clicked.connect(self.next_chapter) #bleh
             self.next.clicked.connect(self.next_chapter)
+
+            self.container.addLayout(self.nav)
 
             #NOTE: fix ordering of init, im too tired to finish this ^O^
         
@@ -156,3 +160,4 @@ class Reader(QWidget):
         pass
 
 
+#NOTE: this needs fixes

@@ -20,7 +20,7 @@ class Upload(QWidget): #this is like a mini page
         self.Tags.hide()
         self.Description.hide()
         self.import_button.hide()
-        self.import_button.connect(self.import_new_cbz)
+        self.import_button.clicked.connect(self.import_new_cbz)
         self.setWindowTitle("Test Upload")
 
 
