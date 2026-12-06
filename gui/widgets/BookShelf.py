@@ -30,9 +30,9 @@ class BookShelfObject(QWidget):
         self.add_new_book = QPushButton("+")# use icon in future
         self.add_new_book.clicked.connect(self.upload_wrapper)
 
-        self.upload: Upload | None = None #testing this out
-        if self.upload is not None:
-            self.upload.hide()
+        
+
+        self.widget = QWidget()
 
         self.create_object()
         self.init_ui()
@@ -41,9 +41,9 @@ class BookShelfObject(QWidget):
 
 
 
-    def upload_wrapper(self):
-        self.upload.show()
-        self.upload.deleteLater()
+    def upload_wrapper(self):#TODO: do stuff w/ this if need be
+        upload_var = Upload()
+        upload_var.deleteLater()
         return
 
 
@@ -53,7 +53,7 @@ class BookShelfObject(QWidget):
     def get_or_create(self,Bookshelf):
         with self.session as s:
             stmt = select(Bookshelf)
-            instance = s.scalar(stmt) #NOTE: may be errous unknon, used the have .one_or_none()
+            instance = s.scalar(stmt)
 
             if instance:
                 return instance
@@ -70,7 +70,7 @@ class BookShelfObject(QWidget):
         shelf = self.get_or_create(Bookshelf)
 
         if not shelf.books:
-            self.books = {} #NOTE: may need to change
+            self.books = [] 
 
         else:
 
@@ -82,7 +82,7 @@ class BookShelfObject(QWidget):
                 except ProgrammingError as e:
                         print("Caught a SQLAlchemy ProgrammingError!")
                         print("SQL statement:", e.statement)
-                        print("Original DB error:", e.orig)
+                        print("Original DB error:", e.orig) #now what was i doing...
 
             for book in books:
                 self.books.append({
@@ -102,19 +102,21 @@ class BookShelfObject(QWidget):
 
 
                 
-    def init_ui(self): #may need to return ui idk!
+    def init_ui(self):
         layout = QGridLayout()# gotta figure out how to manipiulate ts to arrange how i want,
-        for book in self.books: #needs to make a button for each based on id, and then clicking on it pulls up an tab about the book and option to read!
+        for book in self.books: 
             icon_list = [self.book_img, self.book_img2,self.book_img3]
-            index = random.randint(0,2)
+            index = random.randint(0,2)#randomizes book color/img
             btn = QPushButton(QIcon(icon_list[index]))
             btn.clicked.connect(lambda: self.book_info(book["id"])) 
+            layout.addWidget(btn)
+        self.widget.setLayout(layout)
 
         
 
 
     def book_info(self, id:str) -> QWidget: #alr know what this should do just want a way to kill this specific function or something like that
-        for book in self.books:
+        for book in self.books: #why did i do a forloop? is this even neded for dict/list? TODO:research ts
             if id == book["id"]:
                 title = QLabel(book["title"]) #should be big
                 img = QIcon(book["coverImg"])# QICON is temp unless this is proper method!
@@ -126,4 +128,4 @@ class BookShelfObject(QWidget):
 
                 for chapter in book.chapters:#ts was proper 
                     btn = QPushButton(chapter.title)
-                    #botton should connect to reading.
+                    #botton should connect to Reading.py

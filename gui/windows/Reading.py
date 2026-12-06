@@ -105,7 +105,7 @@ class Reader(QWidget):
         self.right_page.setPixmap(self.render_page(index+1))
         self.left_num.setText(str(index+1))
         self.right_num.setText(
-            str(self.index+2) if self.index +1 < len(self.doc) else ""
+            str(index+2) if index +1 < len(self.doc) else ""
         )
     def render_scroller(self) -> None:
         if not self.doc:
@@ -125,7 +125,7 @@ class Reader(QWidget):
              return
         
         if self.doc_type == "epub" :
-             new_index += steps
+             new_index =self.page_index + steps
              if 0 <= new_index < len(self.doc):
                 self.page_index = new_index
                 self.render_spread(self.page_index)
@@ -153,7 +153,7 @@ class Reader(QWidget):
             self.page_index = chapter.current_page - 1
         
         self.doc = pymupdf.open(path)
-        self.render_scroller(self.page_index)
+        self.render_scroller()
         
         
     def web_viewer(self, viewer:object): #uses the Browser interface
