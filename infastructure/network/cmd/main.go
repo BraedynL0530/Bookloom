@@ -1,8 +1,11 @@
 package main
 
-func main() {
+import (
+	"network/internal/lan" // im unsure as to why it wont import my own pkg
+)
 
+func main() {
+	srv := lan.NewServer()
 }
 
-// need a way to just serve a website on local network
-//functional messages/test web, and final will be pyqt6 app in html
+// idunno gonna call it for tdy!

@@ -1,4 +1,4 @@
-module my-go-project
+module network
 
 go 1.26.3
 
