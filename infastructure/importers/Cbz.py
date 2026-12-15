@@ -9,7 +9,7 @@ from infastructure.storage.storage import engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import select
 
-#note: untested but no immediate errors
+#im seeing a couple errors in need of fixxing
 async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional[int] = None):#str may mean uuid i forgot if i switched towards
     if not path.endswith(".cbz"):
         return
@@ -21,7 +21,7 @@ async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional
                 title = book.title
 
                 Signal.emit("import_cbz", path, book_id, title,book_chapter)#may need updating im just doing stuff
-                chapter_path = Path(f"~/.local/share/Bookloom/Books/{title}").expanduser()
+                chapter_path = Path(f"~/.local/share/Bookloom/Books/{title}/{book_chapter}.ebz").expanduser()
                 shutil.move(path, chapter_path)
                 chapter = Chapter(book_id=book_id, title=f"Chapter {book_chapter}", chapter_path=str(chapter_path))
 

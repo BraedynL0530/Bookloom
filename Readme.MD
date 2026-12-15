@@ -20,14 +20,16 @@ but im unsure as of now whast going to construct %LocalAPPDATA%/Bookloom
 * make the main gui and test files!!!! because this code has not been ran once i alr know its ass
 * ~~finish cbz importer~~
 * ~~work on gui~~ (Wip) NOTE: gotta do layout!!!!!!!!
-* begin epub importer naaaah
-* finsh web importer naaaah
-* work on browser interface(with pre set ways to view) naaaaaahh
-* more gui work later
-* chibi design later
-* TV functionality later
-* lan(interchangeable with 2 avoce) now!
-* Steal a repos i saw TTS/narration (+highlight line) feature :3c 
+* begin epub importer 
+* finsh web importer 
+* work on browser interface(with pre set ways to view) 
+* more gui work 
+
+
+* chibi design v2
+* TV functionality v2?(maybe)
+* lan(interchangeable with 2 avoce) v2
+* Steal a repos i saw TTS/narration (+highlight line) feature :3c v2
 
 
 

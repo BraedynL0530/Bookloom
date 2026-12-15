@@ -9,6 +9,7 @@ import random
 from gui.widgets.Upload import Upload
 from sqlalchemy.exc import ProgrammingError
 
+#NOTE: this is error filled because i suck at coding mainlt in DV stuff
 class BookShelfObject(QWidget):
     def __init__(self, parent = None):
         super().__init__(parent)
@@ -32,7 +33,6 @@ class BookShelfObject(QWidget):
 
         
 
-        self.widget = QWidget()
 
         self.create_object()
         self.init_ui()
@@ -103,14 +103,17 @@ class BookShelfObject(QWidget):
 
                 
     def init_ui(self):
-        layout = QGridLayout()# gotta figure out how to manipiulate ts to arrange how i want,
-        for book in self.books: 
-            icon_list = [self.book_img, self.book_img2,self.book_img3]
-            index = random.randint(0,2)#randomizes book color/img
-            btn = QPushButton(QIcon(icon_list[index]))
-            btn.clicked.connect(lambda: self.book_info(book["id"])) 
-            layout.addWidget(btn)
-        self.widget.setLayout(layout)
+        try:
+            layout = QGridLayout()# gotta figure out how to manipiulate ts to arrange how i want,
+            for book in self.books: 
+                icon_list = [self.book_img, self.book_img2,self.book_img3]
+                index = random.randint(0,2)#randomizes book color/img
+                btn = QPushButton(QIcon(icon_list[index]))
+                btn.clicked.connect(lambda: self.book_info(book["id"])) 
+                layout.addWidget(btn)
+            self.setLayout(layout)
+        except Exception as e:
+            print(str(e))# i dont think it needs type casting but go has scared me
 
         
 
