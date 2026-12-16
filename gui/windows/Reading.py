@@ -45,7 +45,6 @@ class Reader(QWidget):
 
             self.previous = QPushButton("<-")# icons later
             self.chapter = QLabel("")
-            self.previous = QPushButton("<-")
             self.next = QPushButton("->")
             self.nav.addWidget(self.previous)
             self.nav.addWidget(self.chapter)
@@ -72,7 +71,6 @@ class Reader(QWidget):
 
             self.previous = QPushButton("<-")# icons later
             self.chapter = QLabel("")
-            self.previous = QPushButton("<-")
             self.next = QPushButton("->")
             self.nav.addWidget(self.previous)
             self.nav.addWidget(self.chapter)
@@ -135,18 +133,19 @@ class Reader(QWidget):
         session = sessionmaker(bind=engine)()
         stmt = select(Chapter).where(Chapter.id==id)
         with session:
-            chapter = session.scalars(stmt)
+            chapter = session.scalar(stmt)
         path = chapter.chapter_path
         if chapter.current_page:
             self.page_index = chapter.current_page - 1
         self.doc = pymupdf.open(path)
         self.render_spread(self.page_index)
+        
     def read_local_cbz(self, id:str) -> None:
         session = sessionmaker(bind=engine)()
         stmt = select(Chapter).where(Chapter.id==id)
         
         with session:
-            chapter = session.scalars(stmt)
+            chapter = session.scalar(stmt)
         
         path = chapter.chapter_path
         if chapter.current_page:

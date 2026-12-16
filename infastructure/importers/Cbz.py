@@ -21,13 +21,13 @@ async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional
                 title = book.title
 
                 Signal.emit("import_cbz", path, book_id, title,book_chapter)#may need updating im just doing stuff
-                chapter_path = Path(f"~/.local/share/Bookloom/Books/{title}/{book_chapter}.ebz").expanduser()
+                chapter_path = Path(f"~/.local/share/Bookloom/Books/{title}/{book_chapter}.cbz").expanduser()
                 shutil.move(path, chapter_path)
                 chapter = Chapter(book_id=book_id, title=f"Chapter {book_chapter}", chapter_path=str(chapter_path))
 
                 with session as s: #i hear this is is better 4 error handling
                     s.add(chapter)
-                    s.commit
+                    s.commit()
             except Exception as e:
                 print(e)
 
