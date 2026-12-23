@@ -13,8 +13,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("main window TEST")
         self.resize(800, 600)
 
-        self.windows = {"Home":Home(), "Reading":Reader()}
-        #TODO:debug the duplicate windows, possibly just put the windows as a widget instead of serpeate window?
+        self.windows = {"Home":Home(), }#"Reading":Reader()} #example on how to expand more windows
 
         
         self.content = QVBoxLayout()

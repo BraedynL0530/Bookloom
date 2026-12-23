@@ -69,4 +69,4 @@ class Upload(QWidget): #this is like a mini page
 
         return data
 
-    #TODO: add hide function and reset after its sent via signal
+#TODO: get good at coding and fix this mess

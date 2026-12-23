@@ -14,14 +14,14 @@ THEMES = {
 }
 
 class Reader(QWidget):
-    def __init__(self, parent = None): #OMFG I PUT EVERY FUNCTIONS IN INIT probally my fualt lol
+    def __init__(self, docType, parent = None): #OMFG I PUT EVERY FUNCTIONS IN INIT probally my fualt lol
         super().__init__(parent)
         self.setWindowTitle("Reader TEST")
 
         self.container = QVBoxLayout()
 
         self.doc = None
-        self.doc_type = None
+        self.doc_type = docType #NOTE: bookshelf/home/app must pass in a docype" epub/cbz
         
 
         self.page_index = 0
@@ -44,10 +44,10 @@ class Reader(QWidget):
             self.corners.addWidget(self.right_num)
 
             self.previous = QPushButton("<-")# icons later
-            self.chapter = QLabel("")
+            #self.chapter = QLabel("")
             self.next = QPushButton("->")
             self.nav.addWidget(self.previous)
-            self.nav.addWidget(self.chapter)
+            #self.nav.addWidget(self.chapter)
             self.nav.addWidget(self.next)
 
             self.container.addLayout(self.nav)
@@ -56,7 +56,7 @@ class Reader(QWidget):
 
             self.previous.clicked.connect(lambda: self.turn_page(-2))
             self.next.clicked.connect(lambda: self.turn_page(2))
-            self.chapter.setText(f"page.{self.page_index+2}/{len(self.doc)}")# can calc with db but wanna see if the various calls affect proformance
+            #self.chapter.setText(f"page.{self.page_index+2}/{len(self.doc)}")# can calc with db but wanna see if the various calls affect proformance
         else: #maybe i should use another if statement
             self.scroll = QScrollArea() # i hate my stupid blind eyes not seeing obvious misspeilling
             self.scroll.setWidgetResizable(True)
@@ -80,12 +80,7 @@ class Reader(QWidget):
 
             self.container.addLayout(self.nav)
 
-            #NOTE: fix ordering of init, im too tired to finish this ^O^
-        
-    def get_doc_type(self, type:str):
-        self.doc_type = type 
-        
-        
+       
     
         #now to actually get the data...
     def render_page(self, index:int) ->QPixmap: #gemni helped here because idk this lib nor how epubs work but no ai code? or ai didnt do it for me.
@@ -159,4 +154,4 @@ class Reader(QWidget):
         pass
 
 
-#NOTE: this needs fixes
+#I HATAE AI AND I HATE VS CODE PYCHARM IS SURPIEROR

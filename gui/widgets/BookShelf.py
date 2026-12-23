@@ -15,7 +15,6 @@ class BookShelfObject(QWidget):
         super().__init__(parent)
 
         self.shelf_img = "temp_path/to/image"# base image 4 this widget,
-        self.session = sessionmaker(bind=engine)() #probally not idomatic or wahtever but idec
         self.book_img =""# paths ofc
         self.book_img2 = ""
         self.book_img3 = ""
@@ -24,7 +23,7 @@ class BookShelfObject(QWidget):
         self.favorites = []
         self.sort = ""
 
-        self.rows = None
+        self.rows = 0
         self.books_per_row = 8 #random values idc
 
 
@@ -43,7 +42,7 @@ class BookShelfObject(QWidget):
 
     def upload_wrapper(self):#TODO: do stuff w/ this if need be
         upload_var = Upload()
-        upload_var.deleteLater()
+        #upload_var.deleteLater()
         return
 
 
@@ -51,7 +50,7 @@ class BookShelfObject(QWidget):
 
 
     def get_or_create(self,Bookshelf):
-        with self.session as s:
+        with sessionmaker(bind=engine)() as s:
             stmt = select(Bookshelf)
             instance = s.scalar(stmt)
 
@@ -74,9 +73,9 @@ class BookShelfObject(QWidget):
 
         else:
 
-            with self.session as s:
+            with sessionmaker(bind=engine)() as s:
                 try:
-                    stmt = select(shelf).where(Book.id.in_(shelf.books)) 
+                    stmt = select(Book).where(Book.id.in_(shelf.books)) 
                     books = s.scalars(stmt) 
 
                 except ProgrammingError as e:
@@ -102,15 +101,28 @@ class BookShelfObject(QWidget):
 
 
                 
-    def init_ui(self):
+    def init_ui(self):# NOTE: need a way to rerender in diffrent sorts init is basic sort and wont save currently
         try:
             layout = QGridLayout()# gotta figure out how to manipiulate ts to arrange how i want,
-            for book in self.books: 
+            col = 0
+            for i, book in enumerate(self.books): 
                 icon_list = [self.book_img, self.book_img2,self.book_img3]
                 index = random.randint(0,2)#randomizes book color/img
                 btn = QPushButton(QIcon(icon_list[index]))
-                btn.clicked.connect(lambda: self.book_info(book["id"])) 
-                layout.addWidget(btn)
+                btn.clicked.connect(lambda checked = False, id=book["id"]:self.book_info(id = book["id"])) 
+                if i == 0:
+                    row = self.rows
+                    col = 0
+                elif i % self.books_per_row  == 0:
+                    self.rows += 1
+                    row = self.rows
+                    col = 0
+                else:
+                    row = self.rows
+                    col +=1
+                    
+                    
+                layout.addWidget(btn, row, col)
             self.setLayout(layout)
         except Exception as e:
             print(str(e))# i dont think it needs type casting but go has scared me
