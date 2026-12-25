@@ -30,6 +30,7 @@ class BookShelfObject(QWidget):
         self.add_new_book = QPushButton("+")# use icon in future
         self.add_new_book.clicked.connect(self.upload_wrapper)
 
+        self.upload_widget = None
         
 
 
@@ -41,9 +42,13 @@ class BookShelfObject(QWidget):
 
 
     def upload_wrapper(self):#TODO: do stuff w/ this if need be
-        upload_var = Upload()
-        #upload_var.deleteLater()
-        return
+        if self.upload_widget == None:
+            self.upload_widget = Upload()
+            #signal stuff TODO
+        self.upload_widget.show()
+        self.upload_widget.raise_()
+        self.upload_widget.activateWindow()
+        
 
 
         

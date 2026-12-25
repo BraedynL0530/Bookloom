@@ -9,7 +9,6 @@ from infastructure.storage.storage import engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import select
 
-#im seeing a couple errors in need of fixxing
 async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional[int] = None):#str may mean uuid i forgot if i switched towards
     if not path.endswith(".cbz"):
         return
@@ -32,7 +31,8 @@ async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional
                 print(e)
 
         else:
-            try:
+            raise(ValueError)
+            """try:
                 data = await Signal.wait_for_next(30) #should return a tuple of title and author minium, and more if user fills out
                 if data is not None and len(data) >= 2:
                     title, author, *extra = data
@@ -62,5 +62,5 @@ async def import_cbz(path, book_id: Optional[str] = None, book_chapter: Optional
             except Exception as e: #shouldnt be needed tho
                 print(e)
                 Signal.emit("error", "Please enter book id and chapter number")
-
+"""
 
