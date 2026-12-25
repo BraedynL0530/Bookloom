@@ -38,12 +38,15 @@ class Upload(QWidget): #this is like a mini page
         dialog.setNameFilter("Books (*.epub *.cbz)")  # may add more support in future eg pdf
 
         if dialog.exec() == QDialog.DialogCode.Accepted:
+            file = dialog.selectedFiles()
             self.start_import()
-            self.selected_file=dialog.selectedFiles()
-            return dialog.selectedFiles()
+            if not dialog.selectedFiles:
+                return None
+            self.selected_file= file[0]
+            return file
 
 
-    def validate_text(self, ) -> bool:
+    def validate_text(self) -> bool:
         invalid_fields = {"", "Required: Upload", "Required: Artist", "Optional Tags", "Optional Description:","Invalid Feild"}
         author =self.Author.text().strip()
         title =self.Title.text().strip()
@@ -53,3 +56,28 @@ class Upload(QWidget): #this is like a mini page
             and author not in invalid_fields
         )
         return valid
+
+    def start_import(self):
+        if not self.validate_text():
+            return None 
+
+        title = self.Title.text().strip()
+        author = self.Author.text().strip()
+        tags = self.Tags.text().strip()
+        description = self.Description.text().strip()
+        
+        invalid_fields = {"", "Required: Upload", "Required: Artist", "Optional Tags", "Optional Description:","Invalid Feild"}
+
+        payload = {
+            "file_path": self.selected_file,
+            "title": title,
+            "author":author,
+            "tags": tags if tags not in invalid_fields  else "",
+            "description": description if description not in invalid_fields else ""
+        }
+
+
+    def reset_widget(self):
+        #reset text and setr stuff to none here
+        pass
+        
