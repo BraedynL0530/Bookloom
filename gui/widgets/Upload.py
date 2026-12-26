@@ -11,11 +11,11 @@ class Upload(QWidget): #this is like a mini page
         self.upload_button.clicked.connect(self.open_file_dialog)
         Signal.connect(self.import_new_cbz)
         self.layout = QVBoxLayout()
-        self.Title = QLineEdit("Required: Upload")
-        self.Author = QLineEdit("Required: Artist")
+        self.Title = QLineEdit("Required: Title")
+        self.Author = QLineEdit("Required: Author")
         self.Tags = QLineEdit("Optional Tags")
-        self.Description = QLineEdit("Optional Description:")#make these input
-        self.import_button =QPushButton("Import Book")
+        self.Description = QLineEdit("Optional Description")#make these input
+        self.import_button =QPushButton("Import Book") # maybe change to a checkmark
 
         for widget in (
             self.Title,
@@ -47,7 +47,7 @@ class Upload(QWidget): #this is like a mini page
 
 
     def validate_text(self) -> bool:
-        invalid_fields = {"", "Required: Upload", "Required: Artist", "Optional Tags", "Optional Description:","Invalid Feild"}
+        invalid_fields = {"", "Required: Title", "Required: Author", "Optional Tags", "Optional Description","Invalid Feild"}
         author =self.Author.text().strip()
         title =self.Title.text().strip()
         valid = (
@@ -58,6 +58,14 @@ class Upload(QWidget): #this is like a mini page
         return valid
 
     def start_import(self):
+        self.Title.show()
+        self.Author.show()
+        self.Tags.show()
+        self.Description.show()
+        self.upload_button.hide()
+        self.validate_text()
+
+    def import_book(self):
         if not self.validate_text():
             return None 
 
@@ -66,7 +74,7 @@ class Upload(QWidget): #this is like a mini page
         tags = self.Tags.text().strip()
         description = self.Description.text().strip()
         
-        invalid_fields = {"", "Required: Upload", "Required: Artist", "Optional Tags", "Optional Description:","Invalid Feild"}
+        invalid_fields = {"", "Required: Title", "Required: Author", "Optional Tags", "Optional Description","Invalid Feild"}
 
         payload = {
             "file_path": self.selected_file,
@@ -76,8 +84,22 @@ class Upload(QWidget): #this is like a mini page
             "description": description if description not in invalid_fields else ""
         }
 
+        self.reset_widget() 
+        return payload
+
 
     def reset_widget(self):
-        #reset text and setr stuff to none here
-        pass
-        
+        self.Title.setText("Required: Title")
+        self.Author.setText("Required: Author")
+        self.Tags.setText("Optional Tags")
+        self.Description.setText("Optional Description")
+
+
+        for widget in (
+
+        ):
+            widget.hide()
+        self.upload_button.show()
+
+
+
